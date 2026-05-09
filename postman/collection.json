@@ -1,0 +1,195 @@
+{
+  "info": {
+    "_postman_id": "cfa3cac8-442a-48e2-982e-d6077215e80b",
+    "name": "<Алтанцог> JSONPlaceholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54553871"
+  },
+  "item": [
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "Create New Post",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Санамсаргүй гарчиг үүсгэж хувьсагчид хадгалах\r",
+                  "pm.environment.set(\"randomTitle\", \"Test Title \" + Date.now());"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// 8. Status test\r",
+                  "pm.test(\"Successful creation (201)\", () => pm.response.to.have.status(201));\r",
+                  "\r",
+                  "// 9. Schema test\r",
+                  "pm.test(\"Has ID in response\", () => {\r",
+                  "    pm.expect(pm.response.json()).to.have.property('id');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"{{randomTitle}}\", \"body\": \"Шинэ пост\", \"userId\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "StartFragment\n\nШинэ пост үүсгэж, өгөгдлийн санд хадгална.\n\nEndFragment"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter/Query GET",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// 16. Type test\r",
+                  "pm.test(\"UserId is a number\", () => {\r",
+                  "    const data = pm.response.json();\r",
+                  "    pm.expect(data[0].userId).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts?userId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "StartFragment\n\nЗөвхөн 1-р хэрэглэгчийн бичсэн постуудыг шүүж харуулна.\n\nEndFragment"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// 10. Status test\r",
+                  "pm.test(\"Update successful\", () => pm.response.to.have.status(200));\r",
+                  "\r",
+                  "// 11. Business rule test\r",
+                  "pm.test(\"Title was updated correctly\", () => {\r",
+                  "    pm.expect(pm.response.json().title).to.eql(\"updated title\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"title\": \"updated title\", \"body\": \"updated body\", \"userId\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/posts/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "StartFragment\n\nБайгаа постын мэдээллийг шинэчлэн засна.\n\nEndFragment"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// 12. Status test\r",
+                  "pm.test(\"Delete status is 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "StartFragment\n\nПостыг ID-аар нь системээс бүрмөсөн устгана.\n\nEndFragment"
+          },
+          "response": []
+        }
+      ]
+    }
+    
+  ]
+}
